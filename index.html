@@ -516,7 +516,7 @@
 
   @media (min-width: 820px) {
     .archive-row {
-      grid-template-columns: 44px 1fr auto;
+      grid-template-columns: 44px 1.6fr 1fr auto;
       gap: 24px;
       padding: 22px 12px;
     }
@@ -542,6 +542,26 @@
     font-weight: 500;
     color: #000000;
     letter-spacing: -0.01em;
+  }
+
+  .arch-context {
+    grid-column: 2 / 4;
+    font-size: 13px;
+    color: #666666;
+  }
+
+  @media (min-width: 820px) {
+    .arch-context {
+      grid-column: auto;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 819px) {
+    .arch-action {
+      grid-column: 3;
+      grid-row: 1;
+    }
   }
 
   .arch-action {
@@ -1321,7 +1341,7 @@
       badge: "New Project",
       tags: ["Inclusive Product Design", "Sustainable Materials", "38 Slides"],
       discipline: "Product & Industrial Design",
-      context: "CSM Unit 5 \u00b7 Design Futures, Seasoned Society",
+      context: "CSM Unit 5 - Design Futures",
       materials: "Recycled polycarbonate, 1:1 sketch models, CAD & UI design",
       stageClass: "stage-paper",
       img1: "assets/thumbs/journey-companion.jpg",
@@ -1342,7 +1362,7 @@
       outcome: "UAL Millbank Exhibition",
       tags: ["Industrial Design", "Sheet Steel", "6 Slides"],
       discipline: "Industrial Design",
-      context: "UAL Foundation · Millbank Exhibition",
+      context: "UAL FAD - Final Project",
       materials: "Sheet steel, Fusion 360, Blender",
       stageClass: "stage-charcoal",
       img1: "assets/thumbs/radia.jpg",
@@ -1363,7 +1383,7 @@
       outcome: "12-Part Technical BOM",
       tags: ["Product & Interaction", "Sensirion SCD40", "17 Slides"],
       discipline: "Product & Interaction",
-      context: "CSM Unit 3 · 'Seventh Sense'",
+      context: "CSM Unit 3 - Seventh Sense",
       materials: "Fusion 360, SolidWorks, PLA/TPU",
       stageClass: "stage-cool",
       img1: "assets/thumbs/glowing-lily.jpg",
@@ -1384,7 +1404,7 @@
       outcome: "Full-Scale Birch Build",
       tags: ["Product & Spatial", "Woodshop Fabrication", "8 Slides"],
       discipline: "Product & Spatial",
-      context: "UAL Foundation \u00b7 Sustainability & Longevity Design",
+      context: "UAL FAD - Sustainability",
       materials: "Birch plywood, workshop machinery",
       stageClass: "stage-forest",
       img1: "assets/thumbs/living-habitat.jpg",
@@ -1405,7 +1425,7 @@
       outcome: "1:1 Modular Card Net",
       tags: ["Form Study", "Analogue Drafting", "5 Slides"],
       discipline: "Ceramic & Form Study",
-      context: "UAL Foundation · 'Vessel' Brief",
+      context: "UAL FAD - Vessel",
       materials: "Analogue drafting, geometric card folding",
       stageClass: "stage-paper",
       img1: "assets/thumbs/spice-pot.jpg",
@@ -1426,7 +1446,7 @@
       outcome: "1:1 Structural Pine Build",
       tags: ["Furniture & Joinery", "Anthropometrics", "15 Slides"],
       discipline: "Furniture & Joinery",
-      context: "CSM Unit 3 · 'Measure for Measure'",
+      context: "CSM Unit 3 - Measure for Measure",
       materials: "Structural pine, Fusion 360, Woodshop",
       stageClass: "stage-stone",
       img1: "assets/thumbs/guitar-stool.jpg",
@@ -1441,13 +1461,13 @@
       id: "g-clamp",
       num: "07",
       selected: false,
-      title: "Object Response — G-Clamp Redesign",
+      title: "G-Clamp Redesign",
       shortSummary: "Deconstruction of a 50mm cast-iron G-clamp across 20+ mechanical, cost-engineering, and extreme-environment concepts.",
       summary: "Complete 26-slide industrial design investigation deconstructing a 50mm cast-iron G-clamp and re-engineering over 20 mechanical adaptations across half-price stamping, double-price linkages, underwater/space/underground hostile environments, and everyday carry.",
       outcome: "20+ Mechanical Concepts",
       tags: ["Industrial Design", "Value Engineering", "26 Slides"],
       discipline: "Industrial Design",
-      context: "CSM Unit 1 · Industrial Design Analysis",
+      context: "CSM Unit 1 - Object Response",
       materials: "Cost/Value Engineering, 1:1 Cardboard CAD",
       stageClass: "stage-slate",
       img1: "assets/thumbs/g-clamp.jpg",
@@ -1468,7 +1488,7 @@
       outcome: "Dual Functional Prototypes",
       tags: ["Service & UX Design", "HTML/CSS/SVG", "19 Slides"],
       discipline: "Service & UX Design",
-      context: "CSM Unit 3 · Service & UX Brief",
+      context: "CSM Unit 3 - End Of",
       materials: "HTML/CSS/SVG, Primary User Testing",
       stageClass: "stage-mint",
       img1: "assets/thumbs/space-reclaimer.jpg",
@@ -1489,7 +1509,7 @@
       outcome: "Southbank Field Audit",
       tags: ["UI/UX & Mobility", "Accessibility", "10 Slides"],
       discipline: "UI/UX & Urban Mobility",
-      context: "UAL Foundation · Urban Mobility UI/UX",
+      context: "UAL FAD - UI/UX",
       materials: "Southbank Field Audit, Wireframing, UI",
       stageClass: "stage-asphalt",
       img1: "assets/thumbs/parkit.jpg",
@@ -1582,6 +1602,7 @@
     li.innerHTML =
       '<span class="arch-num">' + proj.num + '</span>' +
       '<span class="arch-title">' + proj.title + '</span>' +
+      '<span class="arch-context">' + proj.context + '</span>' +
       '<span class="arch-action">' + actionText + '</span>';
 
     li.addEventListener("click", function () {
