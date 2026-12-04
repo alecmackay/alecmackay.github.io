@@ -1096,7 +1096,7 @@
   }
 
   /* =========================================================
-     LOAD-IN SEQUENCE: 1 headline, 2 nav + intro + buttons, 3 everything below
+     LOAD-IN SEQUENCE: 1 headline, 2 nav + intro + buttons, 3 everything below (3 starts as 2 settles, so they blend)
      (only runs on first load; the "intro" class is removed afterwards)
      ========================================================= */
   @media (prefers-reduced-motion: no-preference) {
@@ -1106,20 +1106,20 @@
     }
 
     html.intro .hero-h1 {
-      animation: intro-fade 1s ease 0.15s backwards;
+      animation: intro-fade 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s backwards;
     }
 
     html.intro .site-header,
     html.intro .hero-sub,
     html.intro .hero-actions {
-      animation: intro-fade 0.9s ease 1.45s backwards;
+      animation: intro-fade 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1.45s backwards;
     }
 
     html.intro .work-section,
     html.intro .archive-section,
     html.intro .contact-section,
     html.intro .site-footer {
-      animation: intro-fade 1s ease 2.35s backwards;
+      animation: intro-fade 1.1s cubic-bezier(0.4, 0, 0.2, 1) 1.9s backwards;
     }
   }
   </style>
@@ -1129,7 +1129,7 @@
     if (window.location.hash) return;
     var root = document.documentElement;
     root.classList.add("intro");
-    setTimeout(function () { root.classList.remove("intro"); }, 3700);
+    setTimeout(function () { root.classList.remove("intro"); }, 3400);
   })();
 </script>
 </head>
