@@ -482,6 +482,13 @@
     font-weight: 500;
   }
 
+  .tag-pill.tag-new {
+    background: #111111;
+    border: 1px solid #111111;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
   /* =========================================================
      5. ARCHIVE & INDEX SECTION (SWISS HAIRLINE TABLE — ABOVE CONTACT)
      ========================================================= */
@@ -1325,7 +1332,8 @@
       shortSummary: "A voice-first handheld that guides older rural travellers door to door on public transport, with a round screen that steps in only when a visual helps.",
       summary: "A voice-first handheld for older people in rural areas who are giving up driving or phasing it out. You say where you are going and when you need to arrive; it times every bus, train and walking leg live, re-plans when something changes and caches routes offline for rural signal blackspots. Full 38-slide portfolio covering population research, a 9-participant primary survey, a 2041\u201346 future scenario, three concept directions, 25 form studies, 1:1 sketch model testing, CAD, a recycled-polycarbonate life-cycle study, UI design, a general arrangement drawing with exploded view, and a bill of materials.",
       outcome: "Exploded CAD & 13-Part BOM",
-      tags: ["Inclusive Product Design", "Recycled Polycarbonate", "38 Slides"],
+      badge: "New Project",
+      tags: ["Inclusive Product Design", "Sustainable Materials", "38 Slides"],
       discipline: "Product & Industrial Design",
       context: "Central Saint Martins \u00b7 Unit 5, Design Futures",
       materials: "Recycled polycarbonate, 1:1 sketch models, CAD & UI design",
@@ -1539,7 +1547,11 @@
     btn.className = "project-card";
     btn.setAttribute("aria-label", "Open " + proj.title);
 
-    var tagsHtml = '<span class="tag-pill tag-outcome">' + proj.outcome + '</span>' +
+    var leadTag = proj.badge
+      ? '<span class="tag-pill tag-new">' + proj.badge + '</span>'
+      : '<span class="tag-pill tag-outcome">' + proj.outcome + '</span>';
+
+    var tagsHtml = leadTag +
       proj.tags.map(function (t) {
         return '<span class="tag-pill">' + t + '</span>';
       }).join("");
