@@ -1094,7 +1094,44 @@
     align-items: center;
     gap: 16px;
   }
-</style>
+
+  /* =========================================================
+     LOAD-IN SEQUENCE: 1 headline, 2 nav + intro + buttons, 3 everything below
+     (only runs on first load; the "intro" class is removed afterwards)
+     ========================================================= */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes intro-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    html.intro .hero-h1 {
+      animation: intro-fade 1s ease 0.15s backwards;
+    }
+
+    html.intro .site-header,
+    html.intro .hero-sub,
+    html.intro .hero-actions {
+      animation: intro-fade 0.9s ease 1.45s backwards;
+    }
+
+    html.intro .work-section,
+    html.intro .archive-section,
+    html.intro .contact-section,
+    html.intro .site-footer {
+      animation: intro-fade 1s ease 2.35s backwards;
+    }
+  }
+  </style>
+<script>
+  // First-load fade sequence (skipped for deep links); class is removed once finished
+  (function () {
+    if (window.location.hash) return;
+    var root = document.documentElement;
+    root.classList.add("intro");
+    setTimeout(function () { root.classList.remove("intro"); }, 3700);
+  })();
+</script>
 </head>
 <body>
 
